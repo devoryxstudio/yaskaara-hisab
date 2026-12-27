@@ -62,10 +62,12 @@ textarea.field{height:auto;min-height:82px;padding:10px 12px;line-height:1.5;res
 .ctl.selui.open>svg{transform:rotate(180deg)}
 .ctl-pop{position:fixed;z-index:120;background:var(--panel);border:1px solid var(--line);border-radius:13px;box-shadow:0 20px 56px #00000030;padding:6px;animation:ctlpop .15s cubic-bezier(.2,.7,.2,1)}
 @keyframes ctlpop{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
-.selpop{max-height:min(320px,62vh);overflow:auto;display:flex;flex-direction:column}
-.ctl-filter{border:1px solid var(--line);border-radius:9px;background:var(--soft);color:var(--text);height:40px;padding:0 11px;margin:2px 2px 6px;font-size:15px;outline:none;position:sticky;top:0}
-.ctl-filter:focus{border-color:var(--accent)}
-.ctl-list{display:flex;flex-direction:column;gap:2px}
+.selpop{max-height:min(320px,62vh);overflow:hidden;display:flex;flex-direction:column}
+.ctl-filter{flex:0 0 auto;width:100%;margin:0 0 6px;background:var(--soft)}
+.ctl-list{display:flex;flex-direction:column;gap:2px;min-height:0;overflow:auto}
+.ctl-opt{flex-shrink:0}
+.ctl-opt[hidden]{display:none}
+.ctl-none{padding:12px 11px;color:var(--muted);font-size:13px}
 .ctl-opt{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--text);padding:10px 11px;border-radius:9px;font-size:14px;min-height:42px;line-height:1.3;transition:.12s}
 .ctl-opt:hover{background:var(--accent2)}
 .ctl-opt.sel{background:var(--accent);color:#fff;font-weight:600}

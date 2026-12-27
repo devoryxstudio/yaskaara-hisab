@@ -36,8 +36,9 @@
     let h=pop.offsetHeight;
     const below=vh-r.bottom-14, above=r.top-14, down=h<=below||below>=above;
     if(isList){pop.style.maxHeight=Math.min(h,Math.max(160,down?below:above))+'px';h=pop.offsetHeight;}
-    const top=down?r.bottom+6:r.top-6-h;
-    pop.style.top=Math.max(8,Math.min(top,vh-h-8))+'px';
+    /* Pin the edge next to the field, so a list that shrinks while filtering stays attached. */
+    pop.style.top=down?Math.max(8,Math.min(r.bottom+6,vh-h-8))+'px':'auto';
+    pop.style.bottom=down?'auto':Math.max(8,Math.min(vh-r.top+6,vh-h-8))+'px';
   }
   function openPop(el,anchor){
     closePop();
@@ -76,8 +77,8 @@
       const opts=[...sel.options];
       if(opts.length>8){
         const f=document.createElement('input');
-        f.className='ctl-filter'; f.placeholder='Search…';
-        f.addEventListener('input',()=>{const q=f.value.toLowerCase();el.querySelectorAll('.ctl-opt').forEach(o=>{o.hidden=!o.textContent.toLowerCase().includes(q);});});
+        f.className='field ctl-filter'; f.placeholder='Search…'; f.setAttribute('aria-label','Search options');
+        f.addEventListener('input',()=>{const q=f.value.toLowerCase();let shown=0;el.querySelectorAll('.ctl-opt').forEach(o=>{o.hidden=!o.textContent.toLowerCase().includes(q);if(!o.hidden)shown++;});el.querySelector('.ctl-none').hidden=shown>0;});
         el.appendChild(f);
         if(window.matchMedia('(pointer:fine)').matches)setTimeout(()=>f.focus(),40);
       }
@@ -91,6 +92,7 @@
         list.appendChild(d);
       });
       el.appendChild(list);
+      const none=document.createElement('div'); none.className='ctl-none'; none.textContent='No matches'; none.hidden=true; el.appendChild(none);
       openPop(el,ui);
       const cur=el.querySelector('.ctl-opt.sel'); if(cur)cur.scrollIntoView({block:'nearest'});
     });

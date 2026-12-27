@@ -239,7 +239,53 @@
       x.addEventListener('change',()=>{ui.classList.remove('ctl-invalid');msg.remove();},{once:true});
     });
     missing[0].nextElementSibling?.scrollIntoView({block:'center'});
+    haptic('warn');
   },true);
+
+  /* ---------- haptics: Android and the APK; devices without vibration ignore it ---------- */
+  const BUZZ={tap:10,ok:[14,60,22],warn:[35,50,35],delete:30};
+  function haptic(kind){
+    try{
+      if(!navigator.vibrate||(navigator.userActivation&&!navigator.userActivation.hasBeenActive))return;
+      navigator.vibrate(BUZZ[kind]||BUZZ.tap);
+    }catch(e){}
+  }
+  window.haptic=haptic;
+  document.addEventListener('click',e=>{
+    if(!e.isTrusted)return;
+    const t=e.target.closest&&e.target.closest('.btn,.iconbtn,.navbtn,.ctl,.ctl-opt,.dp-cell,.mp-cell,.dp-act,.dp-nav,.linkbtn,[data-open-platform]');
+    if(t&&!t.disabled)haptic('tap');
+  },true);
+
+  document.addEventListener('invalid',()=>haptic('warn'),true);
+
+  /* ---------- confirm / notice box, in place of the system pop-ups ---------- */
+  let asking=null;
+  window.askConfirm=(message,opts={})=>{
+    if(asking)return Promise.resolve(false);
+    return new Promise(resolve=>{
+      const before=document.activeElement, back=document.createElement('div');
+      back.className='askback';
+      back.innerHTML='<div class="askbox" role="alertdialog" aria-modal="true" aria-labelledby="askTitle" aria-describedby="askText"><h3 id="askTitle"></h3><p id="askText"></p><div class="askactions"></div></div>';
+      back.querySelector('h3').textContent=opts.title||'Please confirm';
+      back.querySelector('p').textContent=message;
+      const actions=back.querySelector('.askactions');
+      const done=value=>{if(!asking)return;asking=null;document.removeEventListener('keydown',onKey,true);back.remove();before?.focus?.();resolve(value);};
+      const button=(label,kind,value)=>{const b=document.createElement('button');b.type='button';b.className='btn '+kind;b.textContent=label;b.onclick=()=>done(value);actions.appendChild(b);return b;};
+      const cancel=opts.cancel===false?null:button('Cancel','',false);
+      const ok=button(opts.ok||'OK',opts.danger?'askdanger':'primary',true);
+      const onKey=e=>{
+        if(e.key==='Escape'){e.preventDefault();e.stopPropagation();done(false);return;}
+        if(e.key==='Tab'){e.preventDefault();(cancel&&document.activeElement!==cancel?cancel:ok).focus();}
+      };
+      back.addEventListener('click',e=>{if(e.target===back)done(false);});
+      document.addEventListener('keydown',onKey,true);
+      asking=back;
+      document.body.appendChild(back);
+      (cancel||ok).focus();
+      if(opts.cancel===false)haptic('warn');
+    });
+  };
 
   function nav(t){const b=document.createElement('button');b.type='button';b.className='dp-nav';b.textContent=t;return b;}
   function act(t){const b=document.createElement('button');b.type='button';b.className='dp-act';b.textContent=t;return b;}

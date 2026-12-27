@@ -197,23 +197,27 @@
     });
   }
 
-  /* ---------- row actions: one main button + More menu ---------- */
+  /* ---------- row actions: as many buttons as fit on one line, the rest under More ---------- */
+  const dirty=new Set();
+  const sizes=window.ResizeObserver?new ResizeObserver(list=>list.forEach(({target:w})=>{if(w._raW!==w.clientWidth){w._raW=w.clientWidth;fitActions(w);}})):null;
   function compactActions(box){
     box.dataset.enh='1';
     const btns=[...box.querySelectorAll('button')];
     if(btns.length<=3)return;
     const main=btns.find(b=>b.hasAttribute('data-payment'))||btns.find(b=>b.hasAttribute('data-pdf'))||btns[0];
-    const rest=btns.filter(b=>b!==main);
-    rest.forEach(b=>b.classList.add('ra-hidden'));
-    box.classList.add('ra-compact');
+    // which buttons stay visible first; Delete is the first to move under More
+    const rank=b=>b===main?0:['data-pdf','data-payment','data-share','data-edit','data-print','data-sms'].findIndex(a=>b.hasAttribute(a))+1||9;
+    const order=[...btns].sort((a,b)=>rank(a)-rank(b));
     const more=document.createElement('button');
     more.type='button'; more.className='btn small ra-menu'; more.textContent='More ⋯';
     more.setAttribute('aria-haspopup','menu');
     box.appendChild(more);
+    box._ra={order,more};
+    showButtons(box,1);
     more.addEventListener('click',()=>{
       if(popOwner===more){closePop();return;}
       const el=document.createElement('div'); el.className='ra-pop';
-      rest.forEach(src=>{
+      order.filter(b=>b.classList.contains('ra-hidden')).forEach(src=>{
         const d=document.createElement('button'); d.type='button';
         d.className='ctl-opt'+(src.classList.contains('danger')?' danger':'');
         d.textContent=src.textContent;
@@ -222,7 +226,27 @@
       });
       openPop(el,more);
     });
+    const wrap=box.closest('.tablewrap');
+    if(wrap){dirty.add(wrap);sizes?.observe(wrap);}
   }
+  function showButtons(box,count){
+    const {order,more}=box._ra;
+    order.forEach((b,i)=>b.classList.toggle('ra-hidden',i>=count));
+    box.querySelectorAll('.rowactions').forEach(g=>g.classList.toggle('ra-hidden',[...g.querySelectorAll('button')].every(b=>b.classList.contains('ra-hidden'))));
+    more.classList.toggle('ra-hidden',count>=order.length);
+  }
+  function fitActions(wrap){
+    const table=wrap.querySelector('table'), boxes=[...wrap.querySelectorAll('td > .rowactions')].filter(b=>b._ra);
+    if(!table||!boxes.length||!wrap.clientWidth)return;
+    const fits=()=>wrap.scrollWidth<=wrap.clientWidth+1&&boxes.every(b=>b.scrollWidth<=b.clientWidth+1);
+    table.classList.add('ra-measure');
+    for(let n=Math.max(...boxes.map(b=>b._ra.order.length));n>=1;n--){
+      boxes.forEach(b=>showButtons(b,n));
+      if(fits())break;
+    }
+    table.classList.remove('ra-measure');
+  }
+  document.fonts?.ready.then(()=>document.querySelectorAll('.tablewrap').forEach(fitActions));
 
   /* ---------- required custom fields (native "required" cannot focus a hidden control) ---------- */
   document.addEventListener('submit',e=>{
@@ -295,6 +319,7 @@
     document.querySelectorAll('input[type=date].field:not([data-enh])').forEach(enhanceDate);
     document.querySelectorAll('input[type=month].field:not([data-enh])').forEach(enhanceMonth);
     document.querySelectorAll('td > .rowactions:not([data-enh])').forEach(compactActions);
+    dirty.forEach(fitActions);dirty.clear();
   }
 
   let raf=0;

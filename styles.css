@@ -103,14 +103,12 @@ h1,h2,h3,#authTitle,.title h1,.sectionhead h2,.brand strong,.authbrand strong,.p
 .navlabel,.table th{font-family:'Inter',sans-serif}
 
 /* ===== Motion: app entrance, view & modal transitions ===== */
-.shell{animation:appIn .45s cubic-bezier(.2,.7,.2,1)}
-@keyframes appIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.view.active{animation:viewIn .34s cubic-bezier(.2,.7,.2,1)}
+body.ready .view.active{animation:viewIn .34s cubic-bezier(.2,.7,.2,1)}
 @keyframes viewIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .modalback.open .modal{animation:modalIn .3s cubic-bezier(.2,.7,.2,1)}
 @keyframes modalIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
 .authback.form .authcard{animation:modalIn .4s cubic-bezier(.2,.7,.2,1)}
-.kpis .card{animation:cardUp .5s both cubic-bezier(.2,.7,.2,1)}
+body.ready .kpis .card{animation:cardUp .5s both cubic-bezier(.2,.7,.2,1)}
 .kpis .card:nth-child(1){animation-delay:.02s}.kpis .card:nth-child(2){animation-delay:.06s}.kpis .card:nth-child(3){animation-delay:.1s}.kpis .card:nth-child(4){animation-delay:.14s}.kpis .card:nth-child(5){animation-delay:.18s}
 @keyframes cardUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .btn,.navbtn,.ctl,.platformcard{transition:transform .12s ease,border-color .15s,color .15s,background .15s,box-shadow .15s}
@@ -157,3 +155,42 @@ h1,h2,h3,#authTitle,.title h1,.sectionhead h2,.brand strong,.authbrand strong,.p
 .table th,.table td{padding-left:10px;padding-right:10px}
 .table th:first-child,.table td:first-child{padding-left:15px}
 @container (max-width:940px){.tablewrap tbody td,.tablewrap tbody td:first-child{padding-left:0;padding-right:0}}
+
+/* ===== Page colours and slow moving background ===== */
+:root{--bg:#eef4f2;--muted:#5f6b80;--glow-a:#1c9c7a3d;--glow-b:#f0a35b38;--glow-c:#5b7cfa24}
+[data-theme=dark]{--bg:#0f151d;--muted:#9aa8ba;--glow-a:#48c59d2b;--glow-b:#f0a35b1c;--glow-c:#5b7cfa2e}
+body::before,body::after,.shell::before,.authback::before,.authback::after{content:'';position:fixed;z-index:-1;pointer-events:none;border-radius:50%;width:95vmax;height:95vmax}
+body::before,.authback::before{top:-48vmax;left:-40vmax;background:radial-gradient(closest-side,var(--glow-a),transparent);animation:drift-a 16s ease-in-out infinite alternate}
+body::after,.authback::after{bottom:-52vmax;right:-42vmax;background:radial-gradient(closest-side,var(--glow-b),transparent);animation:drift-b 21s ease-in-out infinite alternate}
+.shell::before{top:8vh;right:-55vmax;background:radial-gradient(closest-side,var(--glow-c),transparent);animation:drift-c 26s ease-in-out infinite alternate}
+@keyframes drift-a{to{transform:translate(28vmax,18vmax) scale(1.15)}}
+@keyframes drift-b{to{transform:translate(-26vmax,-20vmax) scale(.88)}}
+@keyframes drift-c{to{transform:translate(-30vmax,22vmax) scale(1.2)}}
+@media print{body::before,body::after,.shell::before{display:none!important}}
+
+/* ===== Launch screen ===== */
+.authloading{flex-direction:column;text-align:center}
+.splash-mark{position:relative;width:86px;height:86px;border-radius:26px;background:linear-gradient(140deg,#22977a,#0f4f40);color:#fff;display:grid;place-items:center;font:800 42px var(--font-head);box-shadow:0 18px 44px #176b5659;animation:mark-in .7s cubic-bezier(.2,1.4,.4,1) both}
+.splash-mark::before,.splash-mark::after{content:'';position:absolute;inset:0;border-radius:inherit;border:2px solid var(--accent);opacity:0;animation:ring 1.8s ease-out infinite}
+.splash-mark::after{animation-delay:.9s}
+.splash-name{font:700 28px var(--font-head);margin-top:24px;animation:rise .55s .2s both}
+.splash-sub{font-size:11px;font-weight:700;letter-spacing:3px;color:var(--muted);margin-top:4px;animation:rise .55s .35s both}
+.splash-bar{width:150px;height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:26px;animation:rise .5s .45s both}
+.splash-bar i{display:block;width:45%;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--accent),#f0a35b);animation:slide 1.1s ease-in-out infinite}
+.authback.done{opacity:0;transform:scale(1.05);pointer-events:none;transition:opacity .36s ease,transform .36s ease}
+@keyframes mark-in{from{opacity:0;transform:scale(.4) rotate(-18deg)}to{opacity:1;transform:none}}
+@keyframes ring{0%{opacity:.6;transform:scale(1)}100%{opacity:0;transform:scale(1.75)}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes slide{from{transform:translateX(-110%)}to{transform:translateX(240%)}}
+
+/* ===== Cards arrive one after another when a page opens ===== */
+body.ready .view.entering :is(tbody tr,.platformcard,.balance){animation:cardUp .45s both cubic-bezier(.2,.7,.2,1)}
+body.ready .view.entering :is(tbody tr,.platformcard,.balance):nth-child(2){animation-delay:.06s}
+body.ready .view.entering :is(tbody tr,.platformcard,.balance):nth-child(3){animation-delay:.12s}
+body.ready .view.entering :is(tbody tr,.platformcard,.balance):nth-child(4){animation-delay:.18s}
+body.ready .view.entering :is(tbody tr,.platformcard,.balance):nth-child(5){animation-delay:.24s}
+body.ready .view.entering :is(tbody tr,.platformcard,.balance):nth-child(n+6){animation-delay:.3s}
+@media(prefers-reduced-motion:reduce){
+ body::before,body::after,.shell::before,.authback::before,.authback::after,.splash-mark,.splash-mark::before,.splash-mark::after,.splash-name,.splash-sub,.splash-bar,.splash-bar i,body.ready .view.entering :is(tbody tr,.platformcard,.balance){animation:none!important}
+ .authback.done{transition:none}
+}

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f5f6f8"><meta name="app-version" content="__BUILD__"><title>Yaskaara · Business Ledger</title>
+  <meta name="theme-color" content="#eef4f2"><meta name="app-version" content="__BUILD__"><title>Yaskaara · Business Ledger</title>
   <script defer src="https://cdn.tailwindcss.com"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
@@ -10,6 +10,7 @@
   <script defer src="https://unpkg.com/lucide@latest"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>window.SUPA_URL='https://qgnumybwhopcdesksixx.supabase.co';window.SUPA_KEY='sb_publishable_gEqIlXljNjYOV-pFbD531w_nmuS1KBl';</script>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('yaskaara-ledger-v1-theme')||'light'}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&display=swap">
   <link rel="stylesheet" href="styles.css?v=__BUILD__">
@@ -22,7 +23,7 @@
 </head>
 <body>
 <div class="authback open" id="authBack">
-  <div class="authloading" id="authLoading"><div class="spinner"></div></div>
+  <div class="authloading" id="authLoading" role="status" aria-label="Loading Yaskaara"><div class="splash-mark" aria-hidden="true">Y</div><div class="splash-name">Yaskaara</div><div class="splash-sub">BUSINESS LEDGER</div><div class="splash-bar" aria-hidden="true"><i></i></div></div>
   <div class="authcard">
     <div class="authbrand"><div class="brandmark">Y</div><div><strong>Yaskaara</strong><small>BUSINESS LEDGER</small></div></div>
     <h2 id="authTitle">Sign in to your ledger</h2>

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f5f6f8"><title>Yaskaara · Business Ledger</title>
+  <meta name="theme-color" content="#f5f6f8"><meta name="app-version" content="__BUILD__"><title>Yaskaara · Business Ledger</title>
   <script defer src="https://cdn.tailwindcss.com"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
@@ -10,7 +10,7 @@
   <script defer src="https://unpkg.com/lucide@latest"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>window.SUPA_URL='https://qgnumybwhopcdesksixx.supabase.co';window.SUPA_KEY='sb_publishable_gEqIlXljNjYOV-pFbD531w_nmuS1KBl';</script>
-  <link rel="stylesheet" href="styles.css?v=20261227-supa3">
+  <link rel="stylesheet" href="styles.css?v=__BUILD__">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icon-192.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -47,7 +47,7 @@
     <button class="navbtn" data-view="products"><i data-lucide="shirt"></i>Add Product</button>
     <button class="navbtn" data-view="activity"><i data-lucide="history"></i>Activity History</button>
     <div class="navlabel">Platforms</div><div id="platformNav"></div>
-    <div class="sidebottom">Yaskaara · Your business, in focus</div>
+    <div class="sidebottom"><button class="btn small" id="checkUpdateBtn" type="button" style="width:100%;justify-content:center;margin-bottom:9px"><i data-lucide="refresh-cw"></i>Check for updates</button><div id="appVersionLabel" style="font-size:10px">Yaskaara · Your business, in focus</div></div>
   </aside>
   <div class="navscrim" id="navScrim"></div>
   <main class="main">
@@ -76,8 +76,9 @@
   </main>
 </div>
 <div class="modalback" id="modalBack"><div class="modal"><div class="modalhead"><h2 id="modalTitle">Add entry</h2><button class="iconbtn" id="closeModal" aria-label="Close"><i data-lucide="x"></i></button></div><form id="entryForm"><div class="formgrid" id="formFields"></div><div class="modalfoot"><button type="button" class="btn" id="cancelModal">Cancel</button><button class="btn primary" type="submit">Save entry</button></div></form></div></div>
+<div class="updatebanner" id="updateBanner"><span class="updatebanner-text">🔄 A new version is available.</span><span class="updatebanner-actions"><button class="btn small" id="updateDismiss" type="button">Later</button><button class="btn small primary" id="updateNow" type="button">Update now</button></span></div>
 <div class="toast" id="toast"></div>
 <div id="printRoot" aria-hidden="true"></div>
-<script defer src="app.js?v=20261227-supa3"></script>
+<script defer src="app.js?v=__BUILD__"></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 </body></html>

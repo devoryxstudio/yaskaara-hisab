@@ -8,9 +8,27 @@
   <script defer src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <script defer src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="styles.css?v=20261227-features2">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>window.SUPA_URL='https://qgnumybwhopcdesksixx.supabase.co';window.SUPA_KEY='sb_publishable_gEqIlXljNjYOV-pFbD531w_nmuS1KBl';</script>
+  <link rel="stylesheet" href="styles.css?v=20261227-supa1">
 </head>
 <body>
+<div class="authback open" id="authBack">
+  <div class="authcard">
+    <div class="authbrand"><div class="brandmark">Y</div><div><strong>Yaskaara</strong><small>BUSINESS LEDGER</small></div></div>
+    <h2 id="authTitle">Sign in to your ledger</h2>
+    <p class="authsub" id="authSub">Your data is private and synced across your devices.</p>
+    <form id="authForm" autocomplete="on">
+      <label for="authEmail">Email</label>
+      <input class="field" id="authEmail" type="email" autocomplete="email" required>
+      <label for="authPass">Password</label>
+      <input class="field" id="authPass" type="password" autocomplete="current-password" minlength="6" required>
+      <div class="autherror" id="authError"></div>
+      <button class="btn primary authsubmit" id="authSubmit" type="submit">Sign in</button>
+    </form>
+    <div class="authtoggle"><span id="authToggleText">New here?</span><button class="linkbtn" id="authToggle" type="button">Create an account</button></div>
+  </div>
+</div>
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <div class="brand"><div class="brandmark">Y</div><div><strong>Yaskaara</strong><small>BUSINESS LEDGER</small></div></div>
@@ -28,7 +46,7 @@
     <div class="sidebottom">Yaskaara · Your business, in focus</div>
   </aside>
   <main class="main">
-    <header class="topbar"><div style="display:flex;align-items:center;gap:10px"><button class="iconbtn mobile-menu" id="menuToggle" aria-label="Open menu"><i data-lucide="menu"></i></button><div class="title"><h1 id="pageTitle">Overview</h1><p id="pageSubtitle">A clear view of your business finances</p></div></div><div class="actions"><button class="btn optional" id="backupBtn"><i data-lucide="download"></i>Backup JSON</button><button class="btn optional" id="restoreBtn"><i data-lucide="upload"></i>Restore JSON</button><input type="file" id="restoreFile" accept=".json,application/json" hidden><button class="btn optional" id="exportAll"><i data-lucide="file-spreadsheet"></i>Export Excel</button><button class="iconbtn" id="themeToggle" aria-label="Toggle theme"><i data-lucide="moon"></i></button></div></header>
+    <header class="topbar"><div style="display:flex;align-items:center;gap:10px"><button class="iconbtn mobile-menu" id="menuToggle" aria-label="Open menu"><i data-lucide="menu"></i></button><div class="title"><h1 id="pageTitle">Overview</h1><p id="pageSubtitle">A clear view of your business finances</p></div></div><div class="actions"><button class="btn optional" id="backupBtn"><i data-lucide="download"></i>Backup JSON</button><button class="btn optional" id="restoreBtn"><i data-lucide="upload"></i>Restore JSON</button><input type="file" id="restoreFile" accept=".json,application/json" hidden><button class="btn optional" id="exportAll"><i data-lucide="file-spreadsheet"></i>Export Excel</button><button class="btn optional" id="signOutBtn"><i data-lucide="log-out"></i>Sign out</button><button class="iconbtn" id="themeToggle" aria-label="Toggle theme"><i data-lucide="moon"></i></button></div></header>
     <section class="view active" id="view-overview">
       <div class="grid kpis" id="kpiGrid"></div>
       <div class="sectionhead" style="padding:0 2px 10px"><h2>Platforms</h2><span class="muted" style="font-size:11px">Select a platform to see details</span></div>
@@ -55,5 +73,5 @@
 <div class="modalback" id="modalBack"><div class="modal"><div class="modalhead"><h2 id="modalTitle">Add entry</h2><button class="iconbtn" id="closeModal" aria-label="Close"><i data-lucide="x"></i></button></div><form id="entryForm"><div class="formgrid" id="formFields"></div><div class="modalfoot"><button type="button" class="btn" id="cancelModal">Cancel</button><button class="btn primary" type="submit">Save entry</button></div></form></div></div>
 <div class="toast" id="toast"></div>
 <div id="printRoot" aria-hidden="true"></div>
-<script defer src="app.js?v=20261227-features2"></script>
+<script defer src="app.js?v=20261227-supa1"></script>
 </body></html>

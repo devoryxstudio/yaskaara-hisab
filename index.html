@@ -10,7 +10,7 @@
   <script defer src="https://unpkg.com/lucide@latest"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>window.SUPA_URL='https://qgnumybwhopcdesksixx.supabase.co';window.SUPA_KEY='sb_publishable_gEqIlXljNjYOV-pFbD531w_nmuS1KBl';</script>
-  <link rel="stylesheet" href="styles.css?v=20261227-supa2">
+  <link rel="stylesheet" href="styles.css?v=20261227-supa3">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icon-192.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -49,6 +49,7 @@
     <div class="navlabel">Platforms</div><div id="platformNav"></div>
     <div class="sidebottom">Yaskaara · Your business, in focus</div>
   </aside>
+  <div class="navscrim" id="navScrim"></div>
   <main class="main">
     <header class="topbar"><div style="display:flex;align-items:center;gap:10px"><button class="iconbtn mobile-menu" id="menuToggle" aria-label="Open menu"><i data-lucide="menu"></i></button><div class="title"><h1 id="pageTitle">Overview</h1><p id="pageSubtitle">A clear view of your business finances</p></div></div><div class="actions"><button class="btn optional" id="backupBtn"><i data-lucide="download"></i>Backup JSON</button><button class="btn optional" id="restoreBtn"><i data-lucide="upload"></i>Restore JSON</button><input type="file" id="restoreFile" accept=".json,application/json" hidden><button class="btn optional" id="exportAll"><i data-lucide="file-spreadsheet"></i>Export Excel</button><button class="btn optional" id="signOutBtn"><i data-lucide="log-out"></i>Sign out</button><button class="iconbtn" id="themeToggle" aria-label="Toggle theme"><i data-lucide="moon"></i></button></div></header>
     <section class="view active" id="view-overview">
@@ -77,6 +78,6 @@
 <div class="modalback" id="modalBack"><div class="modal"><div class="modalhead"><h2 id="modalTitle">Add entry</h2><button class="iconbtn" id="closeModal" aria-label="Close"><i data-lucide="x"></i></button></div><form id="entryForm"><div class="formgrid" id="formFields"></div><div class="modalfoot"><button type="button" class="btn" id="cancelModal">Cancel</button><button class="btn primary" type="submit">Save entry</button></div></form></div></div>
 <div class="toast" id="toast"></div>
 <div id="printRoot" aria-hidden="true"></div>
-<script defer src="app.js?v=20261227-supa2"></script>
+<script defer src="app.js?v=20261227-supa3"></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 </body></html>

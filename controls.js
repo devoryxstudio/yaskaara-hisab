@@ -14,18 +14,30 @@
   function closePop(){
     if(pop){pop.remove();pop=null;popOwner=null;}
     document.querySelectorAll('.ctl.open').forEach(x=>x.classList.remove('open'));
-    document.removeEventListener('scroll',closePop,true);
-    window.removeEventListener('resize',closePop);
+    document.removeEventListener('scroll',onShift,true);
+    window.removeEventListener('resize',onShift);
+  }
+  /* Scrolling inside the popup, or the phone keyboard opening for its search box, must not close it. */
+  function onShift(e){
+    if(!pop)return;
+    if(e.target!==window&&pop.contains(e.target))return;
+    if(pop.contains(document.activeElement)||e.type==='resize'){place(popOwner);return;}
+    closePop();
   }
   function place(anchor){
-    const r=anchor.getBoundingClientRect();
-    const w=Math.min(Math.max(r.width,208),Math.min(360,window.innerWidth-16));
+    const r=anchor.getBoundingClientRect(), vw=window.innerWidth, vh=window.innerHeight;
+    const isList=pop.classList.contains('selpop'), isMenu=pop.classList.contains('ra-pop');
+    let w=isMenu?200:isList?Math.max(r.width,208):Math.min(Math.max(r.width,280),360);
+    w=Math.min(w,vw-16);
     pop.style.width=w+'px';
-    let left=Math.max(8,Math.min(r.left,window.innerWidth-w-8));
-    pop.style.left=left+'px';
-    document.body.appendChild(pop);
-    const h=pop.offsetHeight, below=r.bottom+6, above=r.top-6-h;
-    pop.style.top=(below+h>window.innerHeight-8 && above>8 ? above : below)+'px';
+    pop.style.left=Math.max(8,Math.min(isMenu?r.right-w:r.left,vw-w-8))+'px';
+    if(!pop.isConnected)document.body.appendChild(pop);
+    if(isList)pop.style.maxHeight='';
+    let h=pop.offsetHeight;
+    const below=vh-r.bottom-14, above=r.top-14, down=h<=below||below>=above;
+    if(isList){pop.style.maxHeight=Math.min(h,Math.max(160,down?below:above))+'px';h=pop.offsetHeight;}
+    const top=down?r.bottom+6:r.top-6-h;
+    pop.style.top=Math.max(8,Math.min(top,vh-h-8))+'px';
   }
   function openPop(el,anchor){
     closePop();
@@ -33,7 +45,7 @@
     pop.className+=' ctl-pop';
     place(anchor);
     anchor.classList.add('open');
-    setTimeout(()=>{document.addEventListener('scroll',closePop,true);window.addEventListener('resize',closePop);},0);
+    setTimeout(()=>{if(!pop)return;document.addEventListener('scroll',onShift,true);window.addEventListener('resize',onShift);},0);
   }
   document.addEventListener('mousedown',e=>{if(pop&&!pop.contains(e.target)&&!(popOwner&&popOwner.contains(e.target)))closePop();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop();});
@@ -67,11 +79,10 @@
         f.className='ctl-filter'; f.placeholder='Search…';
         f.addEventListener('input',()=>{const q=f.value.toLowerCase();el.querySelectorAll('.ctl-opt').forEach(o=>{o.hidden=!o.textContent.toLowerCase().includes(q);});});
         el.appendChild(f);
-        setTimeout(()=>f.focus(),40);
+        if(window.matchMedia('(pointer:fine)').matches)setTimeout(()=>f.focus(),40);
       }
       const list=document.createElement('div'); list.className='ctl-list';
       opts.forEach(o=>{
-        if(o.value===''&&opts.length>1&&o===opts[0]) {/* keep placeholder selectable too */}
         const d=document.createElement('button');
         d.type='button';
         d.className='ctl-opt'+(o.selected?' sel':'');
@@ -131,7 +142,7 @@
         const foot=document.createElement('div'); foot.className='dp-foot';
         const t=act('Today'); t.onclick=()=>{inp.value=todayIso;fire(inp);closePop();};
         const c=act('Clear'); c.onclick=()=>{inp.value='';fire(inp);closePop();};
-        foot.append(t,c); el.appendChild(foot);
+        foot.append(t); if(!inp.dataset.req)foot.append(c); el.appendChild(foot);
       }
       draw();
       openPop(el,ui);
@@ -173,11 +184,60 @@
           grid.appendChild(b);
         });
         el.appendChild(grid);
+        if(!inp.dataset.req){
+          const foot=document.createElement('div'); foot.className='dp-foot';
+          const all=act('All months'); all.onclick=()=>{inp.value='';fire(inp);closePop();};
+          foot.append(all); el.appendChild(foot);
+        }
       }
       draw();
       openPop(el,ui);
     });
   }
+
+  /* ---------- row actions: one main button + More menu ---------- */
+  function compactActions(box){
+    box.dataset.enh='1';
+    const btns=[...box.querySelectorAll('button')];
+    if(btns.length<=3)return;
+    const main=btns.find(b=>b.hasAttribute('data-payment'))||btns.find(b=>b.hasAttribute('data-pdf'))||btns[0];
+    const rest=btns.filter(b=>b!==main);
+    rest.forEach(b=>b.classList.add('ra-hidden'));
+    box.classList.add('ra-compact');
+    const more=document.createElement('button');
+    more.type='button'; more.className='btn small ra-menu'; more.textContent='More ⋯';
+    more.setAttribute('aria-haspopup','menu');
+    box.appendChild(more);
+    more.addEventListener('click',()=>{
+      if(popOwner===more){closePop();return;}
+      const el=document.createElement('div'); el.className='ra-pop';
+      rest.forEach(src=>{
+        const d=document.createElement('button'); d.type='button';
+        d.className='ctl-opt'+(src.classList.contains('danger')?' danger':'');
+        d.textContent=src.textContent;
+        d.addEventListener('click',()=>{closePop();src.click();});
+        el.appendChild(d);
+      });
+      openPop(el,more);
+    });
+  }
+
+  /* ---------- required custom fields (native "required" cannot focus a hidden control) ---------- */
+  document.addEventListener('submit',e=>{
+    const missing=[...e.target.querySelectorAll('[data-req]')].filter(x=>!x.value);
+    if(!missing.length)return;
+    e.preventDefault(); e.stopPropagation();
+    missing.forEach(x=>{
+      const ui=x.nextElementSibling; if(!ui||ui.classList.contains('ctl-invalid'))return;
+      ui.classList.add('ctl-invalid');
+      const msg=document.createElement('div'); msg.className='ctl-err'; msg.setAttribute('role','alert');
+      const label=x.closest('.formitem')?.querySelector('label')?.textContent||'a value';
+      msg.textContent='Please choose: '+label;
+      ui.after(msg);
+      x.addEventListener('change',()=>{ui.classList.remove('ctl-invalid');msg.remove();},{once:true});
+    });
+    missing[0].nextElementSibling?.scrollIntoView({block:'center'});
+  },true);
 
   function nav(t){const b=document.createElement('button');b.type='button';b.className='dp-nav';b.textContent=t;return b;}
   function act(t){const b=document.createElement('button');b.type='button';b.className='dp-act';b.textContent=t;return b;}
@@ -186,6 +246,7 @@
     document.querySelectorAll('select.field:not([data-enh])').forEach(enhanceSelect);
     document.querySelectorAll('input[type=date].field:not([data-enh])').forEach(enhanceDate);
     document.querySelectorAll('input[type=month].field:not([data-enh])').forEach(enhanceMonth);
+    document.querySelectorAll('td > .rowactions:not([data-enh])').forEach(compactActions);
   }
 
   let raf=0;

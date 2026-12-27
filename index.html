@@ -10,7 +10,7 @@
   <script defer src="https://unpkg.com/lucide@latest"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>window.SUPA_URL='https://qgnumybwhopcdesksixx.supabase.co';window.SUPA_KEY='sb_publishable_gEqIlXljNjYOV-pFbD531w_nmuS1KBl';</script>
-  <link rel="stylesheet" href="styles.css?v=20261227-supa1">
+  <link rel="stylesheet" href="styles.css?v=20261227-supa2">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icon-192.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -25,14 +25,12 @@
     <h2 id="authTitle">Sign in to your ledger</h2>
     <p class="authsub" id="authSub">Your data is private and synced across your devices.</p>
     <form id="authForm" autocomplete="on">
-      <label for="authEmail">Email</label>
-      <input class="field" id="authEmail" type="email" autocomplete="email" required>
-      <label for="authPass">Password</label>
-      <input class="field" id="authPass" type="password" autocomplete="current-password" minlength="6" required>
+      <div class="formitem" id="authEmailWrap"><label for="authEmail">Email</label><input class="field" id="authEmail" type="email" autocomplete="email" inputmode="email"></div>
+      <div class="formitem" id="authPassWrap"><label for="authPass">Password</label><input class="field" id="authPass" type="password" autocomplete="current-password"></div>
       <div class="autherror" id="authError"></div>
       <button class="btn primary authsubmit" id="authSubmit" type="submit">Sign in</button>
     </form>
-    <div class="authtoggle"><span id="authToggleText">New here?</span><button class="linkbtn" id="authToggle" type="button">Create an account</button></div>
+    <div class="authtoggle"><button class="linkbtn" id="authForgot" type="button">Forgot password?</button></div>
   </div>
 </div>
 <div class="shell">
@@ -79,6 +77,6 @@
 <div class="modalback" id="modalBack"><div class="modal"><div class="modalhead"><h2 id="modalTitle">Add entry</h2><button class="iconbtn" id="closeModal" aria-label="Close"><i data-lucide="x"></i></button></div><form id="entryForm"><div class="formgrid" id="formFields"></div><div class="modalfoot"><button type="button" class="btn" id="cancelModal">Cancel</button><button class="btn primary" type="submit">Save entry</button></div></form></div></div>
 <div class="toast" id="toast"></div>
 <div id="printRoot" aria-hidden="true"></div>
-<script defer src="app.js?v=20261227-supa1"></script>
+<script defer src="app.js?v=20261227-supa2"></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 </body></html>

@@ -10,8 +10,8 @@
 /* invoice: used by Download PDF, Share PDF and Print. Always light, whatever the app theme. */
 .invoice-print{box-sizing:border-box;width:100%;max-width:190mm;margin:0 auto;padding:4mm;background:#fff;color:#1b2430;font:13px/1.5 Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums;text-align:left}
 .invoice-print h1,.invoice-print h2,.invoice-print h3,.invoice-print p{margin:0;font-family:inherit;letter-spacing:normal}
-.inv-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding-bottom:16px;border-bottom:3px solid #176b56}
-.invoice-print .inv-brand h1{font-size:30px;line-height:1.15;color:#176b56}
+.inv-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding-bottom:16px;border-bottom:3px solid var(--inv,#176b56)}
+.invoice-print .inv-brand h1{font-size:30px;line-height:1.15;color:var(--inv,#176b56)}
 .inv-brand p{color:#5d6878;font-size:12px}
 .invoice-print .inv-gst{margin-top:6px;color:#1b2430;font-weight:700}.inv-gst span{color:#5d6878;font-weight:400}
 .inv-doc{text-align:right}.invoice-print .inv-doc h2{font-size:18px;color:#1b2430;margin-bottom:2px}.inv-doc b{display:block;font-size:13px}
@@ -24,13 +24,13 @@
 .inv-facts{width:240px;flex:none}.inv-facts div{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-bottom:1px solid #edf0f3}.inv-facts span{color:#5d6878}.inv-facts b{text-align:right}
 .invoice-print table.inv-table{width:100%;min-width:0;border-collapse:collapse;table-layout:fixed}
 .invoice-print .inv-table th,.invoice-print .inv-table td{padding:9px 10px;border-bottom:1px solid #e3e7ec;text-align:left;vertical-align:top;overflow-wrap:anywhere;white-space:normal;color:#1b2430;font-size:13px;text-transform:none;letter-spacing:normal}
-.invoice-print .inv-table th{background:#176b56;color:#fff;font-size:12px;font-weight:700;border-bottom:0}
+.invoice-print .inv-table th{background:var(--inv,#176b56);color:#fff;font-size:12px;font-weight:700;border-bottom:0}
 .invoice-print .inv-table .n{text-align:right}.inv-table .c-no{width:38px}.inv-table .c-qty{width:64px}.inv-table .c-money{width:132px}.invoice-print .inv-table td.n{white-space:nowrap}
 .inv-bottom{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;padding-top:16px}
 .inv-words{flex:1;min-width:0;overflow-wrap:anywhere}.invoice-print .inv-words p{margin-bottom:12px}
 .inv-totals{width:270px;flex:none}.invoice-print .inv-totals p{display:flex;justify-content:space-between;gap:12px;padding:7px 10px;border-bottom:1px solid #e3e7ec}
-.invoice-print .inv-totals .inv-grand{font-size:15px;font-weight:700;background:#eef4f2}
-.invoice-print .inv-totals .inv-due{font-size:16px;color:#fff;background:#176b56;border-bottom:0}
+.invoice-print .inv-totals .inv-grand{font-size:15px;font-weight:700;background:#f1f4f5}
+.invoice-print .inv-totals .inv-due{font-size:16px;color:#fff;background:var(--inv,#176b56);border-bottom:0}
 .inv-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:40px;padding-top:14px;border-top:1px solid #dfe3e8;color:#5d6878;font-size:12px}
 .inv-sign{text-align:center;min-width:180px}.inv-sign b{display:block;color:#1b2430;margin-bottom:36px}.inv-sign span{display:block;border-top:1px solid #98a2b3;padding-top:4px}
 @media print{@page{size:A4;margin:12mm}body.printing-bill{-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#fff!important;color:#18202e!important}body.printing-bill>*:not(#printRoot){display:none!important}body.printing-bill #printRoot{display:block!important;position:static!important;width:100%!important;background:#fff!important}.printing-bill .invoice-print{max-width:none;width:100%;padding:0;margin:0}.printing-bill .inv-table tr,.printing-bill .inv-bottom,.printing-bill .inv-foot{break-inside:avoid}}
@@ -289,3 +289,25 @@ body.ready .view.entering :is(tbody tr,.platformcard,.balance):nth-child(n+6){an
 /* phones hide the top-bar export buttons, so the side menu carries them */
 .side-data{display:none}
 @media (max-width:760px){.side-data{display:grid;gap:8px;margin-bottom:9px}.side-data .btn{width:100%;justify-content:center;min-height:40px}}
+.inv-brand{max-width:420px;overflow-wrap:anywhere}.inv-table .c-hsn{width:72px}.invoice-print .pre{white-space:pre-line}.invoice-print .inv-small{color:#5d6878;font-size:12px}
+
+/* GST switch, rate shortcuts and the Settings page */
+.formitem .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.formitem .seg label{margin:0;position:relative;cursor:pointer;font-size:13px;color:var(--muted)}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:9px;font-weight:650;transition:background .15s,color .15s}
+.seg input:checked+span{background:var(--accent);color:#fff}.seg input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{min-height:32px;min-width:48px;padding:0 10px;border:1px solid var(--line);border-radius:99px;background:var(--panel);color:var(--text);font:600 12px/1 inherit;cursor:pointer}.chip:hover{border-color:var(--accent);color:var(--accent)}
+.gstfields{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:13px;align-items:start}.gstfields[hidden]{display:none}
+.gsthint{grid-column:1/-1;margin:0;font-size:12px;color:var(--muted)}.gsthint[hidden]{display:none}.gsthint b{color:var(--text)}
+.settings-cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+.settings-main{display:grid;gap:16px;min-width:0}.settings .formitem{margin-top:0}
+.settings-preview{position:sticky;top:16px;min-width:0;padding-bottom:16px}
+.preview-frame{margin:8px 16px 0;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#fff}
+.preview-page{width:760px;padding:8px;box-sizing:border-box;transform-origin:top left}
+.settings-bar{position:sticky;bottom:12px;z-index:3;margin-top:16px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+@media (max-width:1100px){.settings-cols{grid-template-columns:minmax(0,1fr)}.settings-preview{position:static}}
+@media (max-width:760px){.gstfields{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.chip{min-height:40px;min-width:56px}}
+/* dark scrollbars in dark mode, on screen only so printing stays white */
+@media screen{html[data-theme=dark]{color-scheme:dark}}
